@@ -4,7 +4,7 @@ import { useActions } from '@/store/count.ts';
 /**
  * ═════════════════════════════════════════════════════════════
  * 📄 FILE     : Controller.ts
- * 📁 PACKAGE  : prac-react-package-
+ * 📁 PACKAGE  : prac-react-package
  * 👤 AUTHOR   : stz
  * 🕒 CREATED  : 26. 12. 22.
  * ═════════════════════════════════════════════════════════════
