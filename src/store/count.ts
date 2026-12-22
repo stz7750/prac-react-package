@@ -15,21 +15,26 @@
  * ═════════════════════════════════════════════════════════════
  */
 import { create } from 'zustand';
-import { combine } from 'zustand/middleware/combine';
+import { combine } from 'zustand/middleware';
+import { immer } from 'zustand/middleware/immer';
 
 export const useCountStore = create(
-	combine({ count: 0 }, (set, get) => ({
-		increase: () => {
-			set(state => ({
-				count: state.count + 1,
-			}));
-		},
-		decrease: () => {
-			set(state => ({
-				count: state.count - 1,
-			}));
-		},
-	}))
+	immer(
+		combine({ count: 0 }, (set, get) => ({
+			actions: {
+				increase: () => {
+					set(state => {
+						state.count += 1;
+					});
+				},
+				decrease: () => {
+					set(state => ({
+						count: state.count - 1,
+					}));
+				},
+			},
+		}))
+	)
 );
 
 export const useCount = () => {
