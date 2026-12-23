@@ -4,6 +4,7 @@ import IndexPage from '@/pages/index-page.tsx';
 import SignIn from '@/pages/sign-in.tsx';
 import SignUp from '@/pages/sign-up.tsx';
 import CounterPage from '@/pages/counter-page.tsx';
+import TodoListPage from '@/pages/todo-list-page.tsx';
 
 const AuthLayout = () => {
 	return (
@@ -19,6 +20,7 @@ function App() {
 		<>
 			<Routes>
 				<Route path={'/'} element={<IndexPage />} />
+				<Route path="/todos" element={<TodoListPage />} />
 				<Route element={<AuthLayout />}>
 					<Route path="/sign-in" element={<SignIn />} />
 					<Route path={'/sign-up'} element={<SignUp />} />

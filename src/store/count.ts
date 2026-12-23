@@ -1,7 +1,7 @@
 /**
  * ═════════════════════════════════════════════════════════════
  * 📄 FILE     : count.ts
- * 📁 PACKAGE  : prac-react-package-
+ * 📁 PACKAGE  : prac-react-package
  * 👤 AUTHOR   : stz
  * 🕒 CREATED  : 26. 12. 22.
  * ═════════════════════════════════════════════════════════════
@@ -15,27 +15,57 @@
  * ═════════════════════════════════════════════════════════════
  */
 import { create } from 'zustand';
-import { combine } from 'zustand/middleware';
+import { combine, subscribeWithSelector, persist, createJSONStorage, devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
 export const useCountStore = create(
-	immer(
-		combine({ count: 0 }, (set, get) => ({
-			actions: {
-				increase: () => {
-					set(state => {
-						state.count += 1;
-					});
+	devtools(
+		persist(
+			subscribeWithSelector(
+				immer(
+					combine({ count: 0 }, set => ({
+						actions: {
+							increase: () => {
+								set(state => {
+									state.count += 1;
+								});
+							},
+							decrease: () => {
+								set(state => ({
+									count: state.count - 1,
+								}));
+							},
+						},
+					}))
+				)
+			),
+			{
+				name: 'countStore',
+				partialize: state => ({ count: state.count }),
+				// 이전에 저장된 actions: {}가 현재 액션 함수를 덮어쓰지 않도록 한다.
+				merge: (saved, current) => {
+					if (saved && typeof saved === 'object' && 'count' in saved && typeof saved.count === 'number') {
+						return { ...current, count: saved.count };
+					}
+					return current;
 				},
-				decrease: () => {
-					set(state => ({
-						count: state.count - 1,
-					}));
-				},
-			},
-		}))
+				//storage: createJSONStorage(() => sessionStorage),
+			}
+		)
 	)
 );
+/*
+useCountStore.subscribe(
+	store => store.count,
+	(count, prev) => {
+		//LISTENER
+		console.log('%c:::::::::::::::::::: count', 'color:#0bb; font-weight:700;', count, prev);
+
+		const store = useCountStore.getState();
+		//useCountStore.setState((state)=> {});
+	}
+);
+*/
 
 export const useCount = () => {
 	const count = useCountStore(state => state.count);
